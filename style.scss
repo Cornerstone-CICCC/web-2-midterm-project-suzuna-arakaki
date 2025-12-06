@@ -30,7 +30,6 @@ body {
       align-items: center;
       position: relative;
 
-      // #nav {
       .hamburger-menu {
         height: 40px;
         width: 40px;
@@ -58,8 +57,6 @@ body {
           top: 75%;
         }
       }
-
-      // }
 
       .logo-div-mobile {
 
@@ -110,7 +107,7 @@ body {
       margin-right: auto;
       margin-top: 15px;
 
-      .btn-search {
+      .btn-search-mobile {
         background: transparent;
         border: 0;
         color: white;
@@ -244,7 +241,7 @@ body {
             max-width: 300px;
             padding: 10px;
 
-            .btn-search {
+            .btn-search-desktop {
               background: transparent;
               border: 0;
               color: white;
@@ -288,13 +285,13 @@ body {
 
 
   // MAIN --------------------------------------------------
-  main {
+  #main {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-    scroll-margin-top: 128px;
+    scroll-margin-top: 160px;
 
-    .movie {
+    .trending {
       width: 40%;
       color: white;
       text-align: center;
@@ -318,8 +315,8 @@ body {
         transition: 0.5s ease;
       }
 
-      .movie-info {
-        #title {
+      .item-info {
+        .title {
           font-weight: bold;
         }
 
@@ -331,8 +328,8 @@ body {
         }
       }
 
-      .movie-info {
-        #title:hover {
+      .item-info {
+        .title:hover {
           color: var(--logo-color);
           transition: 0.25s ease;
         }
@@ -360,8 +357,8 @@ body {
   }
 
   @media screen and (min-width: 768px) {
-    main {
-      .movie {
+    #main {
+      .trending {
         width: 20%;
         margin: 0.5rem;
       }
@@ -375,18 +372,18 @@ body {
   }
 
   @media screen and (min-width: 1440px) {
-    main {
+    #main {
       display: flex;
       justify-content: center;
       margin: auto;
       max-width: 1440px;
 
-      .movie {
+      .trending {
         width: 20%;
         margin: 0.5rem;
 
-        .movie-info {
-          #title {
+        .item-info {
+          .title {
             font-size: 1.5rem;
           }
 

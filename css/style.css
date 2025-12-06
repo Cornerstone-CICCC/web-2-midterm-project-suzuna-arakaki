@@ -89,7 +89,7 @@ body header .form-mobile {
   margin-right: auto;
   margin-top: 15px;
 }
-body header .form-mobile .btn-search {
+body header .form-mobile .btn-search-mobile {
   background: transparent;
   border: 0;
   color: white;
@@ -190,7 +190,7 @@ body header .off-screen-menu.active {
     max-width: 300px;
     padding: 10px;
   }
-  body header .top-bar .desktop-screen-nav .form-desktop .btn-search {
+  body header .top-bar .desktop-screen-nav .form-desktop .btn-search-desktop {
     background: transparent;
     border: 0;
     color: white;
@@ -222,13 +222,13 @@ body header .off-screen-menu.active {
     display: none;
   }
 }
-body main {
+body #main {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
-  scroll-margin-top: 128px;
+  scroll-margin-top: 160px;
 }
-body main .movie {
+body #main .trending {
   width: 40%;
   color: white;
   text-align: center;
@@ -240,33 +240,33 @@ body main .movie {
   position: relative;
   overflow: hidden;
 }
-body main .movie img {
+body #main .trending img {
   width: 100%;
   border-radius: 5px;
 }
-body main .movie img:hover {
+body #main .trending img:hover {
   width: 98%;
   opacity: 0.6;
   transition: 0.5s ease;
 }
-body main .movie .movie-info #title {
+body #main .trending .item-info .title {
   font-weight: bold;
 }
-body main .movie .movie-info .btn-overview {
+body #main .trending .item-info .btn-overview {
   color: white;
   background-color: var(--secoundary-color);
   border: none;
   font-size: 0.6rem;
 }
-body main .movie .movie-info #title:hover {
+body #main .trending .item-info .title:hover {
   color: var(--logo-color);
   transition: 0.25s ease;
 }
-body main .movie .movie-info .btn-overview:hover {
+body #main .trending .item-info .btn-overview:hover {
   color: var(--logo-color);
   transition: 0.25s ease;
 }
-body main .movie .overview {
+body #main .trending .overview {
   position: absolute;
   left: 0;
   right: 0;
@@ -275,36 +275,36 @@ body main .movie .overview {
   max-height: 100%;
   transform: translateY(101%);
 }
-body main .movie .overview p {
+body #main .trending .overview p {
   font-size: 0.7rem;
 }
 @media screen and (min-width: 768px) {
-  body main .movie {
+  body #main .trending {
     width: 20%;
     margin: 0.5rem;
   }
-  body main .overview p {
+  body #main .overview p {
     font-size: 1rem;
   }
 }
 @media screen and (min-width: 1440px) {
-  body main {
+  body #main {
     display: flex;
     justify-content: center;
     margin: auto;
     max-width: 1440px;
   }
-  body main .movie {
+  body #main .trending {
     width: 20%;
     margin: 0.5rem;
   }
-  body main .movie .movie-info #title {
+  body #main .trending .item-info .title {
     font-size: 1.5rem;
   }
-  body main .movie .movie-info .btn-overview {
+  body #main .trending .item-info .btn-overview {
     font-size: 1rem;
   }
-  body main .movie .overview p {
+  body #main .trending .overview p {
     font-size: 1.5rem;
   }
 }

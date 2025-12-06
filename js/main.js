@@ -1,6 +1,8 @@
 const API_KEY = 'api_key=c4087a8d32e4823564ce680643ac8abf';
 const BASE_URL = 'https://api.themoviedb.org/3';
-const API_URL = BASE_URL + '/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc&' + API_KEY;
+const API_URL = BASE_URL + '/trending/all/day?language=en-US&' + API_KEY;
+// This url is for popular moives ↓
+// /discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc&
 const IMG_URL = 'https://image.tmdb.org/t/p/w500';
 
 const hamburgerMenu = document.querySelector('.hamburger-menu');
@@ -8,6 +10,10 @@ const offScreenMenu = document.querySelector('.off-screen-menu');
 const brightnessButtonMobile = document.querySelector('#brightnessButton-mobile');
 const brightnessButtonDesktop = document.querySelector('#brightnessButton-desktop');
 const body = document.body;
+const btnSearchDesktop = document.querySelector('.btn-search-desktop');
+const searchDesktop = document.querySelector('#search-desktop');
+const btnSearchMobile = document.querySelector('.btn-search-mobile');
+const searchMobile = document.querySelector('#search-mobile');
 
 
 
@@ -26,15 +32,25 @@ function getMoviesData(url) {
 function showMovies(data) {
   main.innerHTML = "";
 
-  data.forEach(movie => {
-    const { title, poster_path, overview } = movie;
-    const movieEl = document.createElement('div');
-    movieEl.classList.add('movie');
-    movieEl.innerHTML = `
-      <img src="${IMG_URL + poster_path}" alt="${title}">
+  data.forEach(item => {
+    const { title, name, poster_path, overview, media_type } = item;
+    const itemEl = document.createElement('div');
 
-        <div class="movie-info">
-          <h4 id="title">${title}</h4>
+    let titleName = "";
+    if (media_type === "movie") {
+      titleName = title;
+    } else if (media_type === "tv") {
+      titleName = name;
+    } else {
+      return "empty"
+    }
+
+    itemEl.classList.add('trending');
+    itemEl.innerHTML = `
+      <img src="${IMG_URL + poster_path}" alt="${titleName}">
+
+        <div class="item-info">
+          <h4 class="title">${titleName}</h4>
           <button class="btn-overview">overview</button>
         </div>
 
@@ -44,16 +60,19 @@ function showMovies(data) {
           </p>
         </div>
     `
-    main.appendChild(movieEl)
+    main.appendChild(itemEl)
   })
+  createOverview()
+}
 
-  // 3. Open/Close overviews
+// 3. Open/Close overviews
+function createOverview() {
   const buttons = document.querySelectorAll('.btn-overview');
 
   buttons.forEach(btn => {
     btn.addEventListener('click', function () {
-      const movieDiv = btn.closest('.movie');
-      const overview = movieDiv.querySelector('.overview');
+      const trendingDiv = btn.closest('.trending');
+      const overview = trendingDiv.querySelector('.overview');
       overview.style.transform = 'translateY(0)';
       overview.style.transition = '0.5s ease';
 
@@ -61,15 +80,47 @@ function showMovies(data) {
 
       overviews.forEach(overview => {
         overview.addEventListener('click', function () {
-          // const movieDiv = overview.closest('.movie');
-          // const overview = movieDiv.querySelector('.overview');
-          overview.style.transform = 'translateY(101%)'
+          overview.style.transform = 'translateY(101%)';
         })
       })
     })
   })
 }
 
+
+// 4. Search bar function
+btnSearchDesktop.addEventListener('click', async function () {
+  const inputValue = searchDesktop.value.toLowerCase().trim();
+  console.log(inputValue);
+
+  if (!inputValue) return;
+
+  try {
+    const resContent = await fetch(`https://api.themoviedb.org/3/search/multi?query=${inputValue}&${API_KEY}`);
+    const contentData = await resContent.json();
+    showMovies(contentData.results)
+  } catch (err) {
+    console.error(err)
+  }
+})
+
+btnSearchMobile.addEventListener('click', async function () {
+  const inputValue = searchMobile.value.toLowerCase().trim();
+  console.log(inputValue);
+
+  if (!inputValue) return;
+
+  try {
+    const resContent = await fetch(`https://api.themoviedb.org/3/search/multi?query=${inputValue}&${API_KEY}`);
+    const contentData = await resContent.json();
+    showMovies(contentData.results)
+  } catch (err) {
+    console.error(err)
+  }
+})
+
+
+//5. top-bar functions
 hamburgerMenu.addEventListener('click', () => {
   hamburgerMenu.classList.toggle('active');
   offScreenMenu.classList.toggle('active');
@@ -82,39 +133,3 @@ brightnessButtonMobile.addEventListener('click', () => {
 brightnessButtonDesktop.addEventListener('click', () => {
   body.classList.toggle('light-mode');
 })
-
-// window.addEventListener('scroll', () =>  {
-//   if (window.scrollY == 200) {
-//     header.classList.toggle('active');
-//   }
-// })
-
-// function myFunction() {
-//   btnOverview.addEventListener("click", function () {
-//     alert("Button clicked!");
-//   });
-// }
-
-// myFunction()
-
-// const movieImage = document.querySelector('.movie img')
-
-// // Popular Movie API
-// function getPopularMovie() {
-//   const popularMovie = {
-//     method: 'GET',
-//     headers: {
-//       accept: 'application/json',
-//       Authorization: 'Bearer c4087a8d32e4823564ce680643ac8abf'
-//     }
-//   };
-
-//   fetch('https://api.themoviedb.org/3/movie/popular?language=en-US&page=1', popularMovie)
-//     .then(res => res.json())
-//     .then(res => console.log(res))
-//     .catch(err => console.error(err));
-// }
-
-// function getPosterImage() {
-
-// }

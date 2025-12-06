@@ -45,13 +45,11 @@ Desktop screen second
 <body>
   <header>
     <div class="top-bar">
-      <!-- <nav id="nav"> -->
         <div class="hamburger-menu">
           <span></span>
           <span></span>
           <span></span>
         </div>
-      <!-- </nav> -->
       <div class="logo-div-mobile">
         <h1 class="logo">Popcorn Space</h1>
       </div>
@@ -65,10 +63,11 @@ Desktop screen second
       <section class="desktop-screen-nav">
         <div class="logo-div-desktop">
           <img src="./popcorn-space-images/Pasted Graphic.png" alt="logo-img">
-          <!-- <h1 class="logo">Popcorn Space</h1> -->
         </div>
         <ul class="navbar-desktop">
-          <li><a href="#main">Home</a></li>
+          <li>
+            <a href="#" onClick="window.location.reload();">Home</a>
+          </li>
           <li><a href="">Movies</a></li>
           <li><a href="">TV Shows</a></li>
           <li><a href="">About us</a></li>
@@ -76,7 +75,7 @@ Desktop screen second
         </ul>
 
         <form class="form-desktop" action="">
-          <p class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></p>
+          <button class="btn-search-desktop"><i class="fa-solid fa-magnifying-glass"></i></button>
           <input type="text" placeholder="Search your favorite" id="search-desktop">
         </form>
 
@@ -89,7 +88,9 @@ Desktop screen second
 
     </div>
     <form class="form-mobile"  action="">
-      <p class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></p>
+      <button class="btn-search-mobile">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
       <input type="text" placeholder="Search your favorite" id="search-mobile">
     </form>
 
@@ -106,11 +107,11 @@ Desktop screen second
 
 
   <main id="main">
-    <div class="movie">
+    <div class="trending">
       <img src="./popcorn-space-images/ex1.jpeg" alt="cinderella_img_examole">
 
-      <div class="movie-info">
-        <h4 id="title">Cinderella</h4>
+      <div class="item-info">
+        <h4 class="title">Cinderella</h4>
         <button class="btn-overview">more detail</button>
       </div>
 
@@ -130,7 +131,9 @@ Desktop screen second
           <h1 class="logo">Popcorn Space</h1>
         </div>
         <ul class="navbar-footer">
-          <li><a href="#main">Home</a></li>
+          <li>
+            <a href="#" onClick="window.location.reload();">Home</a>
+          </li>
           <li><a href="">Movies</a></li>
           <li><a href="">TV Shows</a></li>
           <li><a href="">About us</a></li>

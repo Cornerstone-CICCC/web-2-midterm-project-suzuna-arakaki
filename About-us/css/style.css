@@ -1,0 +1,405 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #000022;
+  --secoundary-color: #00003F;
+  --logo-color: #FF6A00;
+}
+
+body {
+  font-family: "Baskervville", serif;
+  background-color: var(--primary-color);
+}
+body header {
+  padding: 20px 15px;
+  background-color: var(--primary-color);
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+body header .top-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+body header .top-bar .hamburger-menu {
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+body header .top-bar .hamburger-menu span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.5s ease;
+}
+body header .top-bar .hamburger-menu span:nth-child(1) {
+  top: 25%;
+}
+body header .top-bar .hamburger-menu span:nth-child(3) {
+  top: 75%;
+}
+body header .top-bar .logo-div-mobile .logo {
+  color: var(--logo-color);
+}
+body header .top-bar .brightnessChange {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+body header .top-bar .brightnessChange #brightnessButton-mobile {
+  background: transparent;
+  border: 0;
+}
+body header .top-bar .brightnessChange #brightnessButton-mobile .moon-icon {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 2rem;
+  opacity: 0.7;
+}
+body header .top-bar .desktop-screen-nav {
+  display: none;
+}
+body header .off-screen-menu {
+  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+  position: fixed;
+  top: 127px;
+  transform: translateX(-110%);
+  transition: 0.3s ease;
+  padding: 10px 20px;
+  z-index: 101;
+}
+body header .off-screen-menu .menu-list {
+  list-style: none;
+  font-size: 1.5rem;
+}
+body header .off-screen-menu .menu-list li {
+  margin: 20px auto;
+}
+body header .off-screen-menu .menu-list li a {
+  text-decoration: none;
+  color: white;
+}
+body header .off-screen-menu .menu-list li:hover a {
+  color: var(--logo-color);
+  transition: 0.5s ease;
+}
+body header .off-screen-menu.active {
+  transform: translateX(-10%);
+}
+@media screen and (min-width: 1440px) {
+  body header .top-bar .hamburger-menu {
+    display: none;
+  }
+  body header .top-bar .logo-div-mobile {
+    display: none;
+  }
+  body header .top-bar .brightnessChange {
+    display: none;
+  }
+  body header .top-bar .desktop-screen-nav {
+    display: block;
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1440px;
+  }
+  body header .top-bar .desktop-screen-nav .logo-div-desktop {
+    display: flex;
+    align-items: center;
+  }
+  body header .top-bar .desktop-screen-nav .logo-div-desktop img {
+    max-width: 120px;
+    border-radius: 50px;
+  }
+  body header .top-bar .desktop-screen-nav .navbar-desktop {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+  }
+  body header .top-bar .desktop-screen-nav .navbar-desktop li {
+    list-style: none;
+  }
+  body header .top-bar .desktop-screen-nav .navbar-desktop li a {
+    color: white;
+    text-decoration: none;
+    font-size: 2rem;
+  }
+  body header .top-bar .desktop-screen-nav .navbar-desktop li:hover a {
+    color: var(--logo-color);
+    transition: 0.5s ease;
+  }
+  body header .top-bar .desktop-screen-nav .btn-search-desktop {
+    background: transparent;
+    border: 0;
+    color: white;
+    opacity: 0.7;
+    font-size: 1.5rem;
+  }
+  body header .top-bar .desktop-screen-nav #search-desktop {
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: white;
+    font-size: 1.5rem;
+  }
+  body header .top-bar .brightnessChange-desktop {
+    margin-left: 10px;
+  }
+  body header .top-bar .brightnessChange-desktop #brightnessButton-desktop {
+    background: transparent;
+    border: 0;
+  }
+  body header .top-bar .brightnessChange-desktop #brightnessButton-desktop .moon-icon {
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 2rem;
+    opacity: 0.7;
+  }
+}
+
+body main {
+  padding: 50px 20px;
+}
+body main .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  background-color: var(--secoundary-color);
+  width: 100%;
+}
+body main .container .about-title {
+  color: white;
+  margin: 30px auto;
+}
+body main .container .btn-sign-up {
+  background-color: var(--logo-color);
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 1px 1px 10px white;
+  padding: 10px 15px;
+}
+body main .container .btn-sign-up:hover {
+  box-shadow: none;
+  opacity: 0.5;
+  transition: 0.5s ease;
+}
+body main .container p {
+  color: white;
+  margin: 30px auto;
+}
+body main .features {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+body main .features .feature-sign-up {
+  background-color: var(--primary-color);
+  width: 100%;
+}
+body main .features .feature-sign-up h2 {
+  color: white;
+  margin: 30px auto;
+}
+body main .features .feature-sign-up .btn-sign-up {
+  background-color: var(--logo-color);
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 1px 1px 10px white;
+  padding: 10px 15px;
+  margin-bottom: 30px;
+}
+body main .features .feature-sign-up .btn-sign-up:hover {
+  box-shadow: none;
+  opacity: 0.5;
+  transition: 0.5s ease;
+}
+body main .features .feature-sign-in {
+  background-color: var(--primary-color);
+  width: 100%;
+}
+body main .features .feature-sign-in h2 {
+  color: white;
+  margin: 30px auto;
+}
+body main .features .feature-sign-in .btn-sign-in {
+  background-color: white;
+  color: var(--primary-color);
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 15px;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+body main .features .feature-sign-in .btn-sign-in:hover {
+  box-shadow: none;
+  opacity: 0.5;
+  transition: 0.5s ease;
+}
+body main .features .feature-your-list {
+  width: 100%;
+  background-color: var(--secoundary-color);
+}
+body main .features .feature-your-list h2 {
+  color: white;
+  margin: 30px auto;
+}
+body main .features .feature-your-list p {
+  color: white;
+}
+body main .features .feature-your-list .btn-find-fav {
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 1.5rem;
+  margin: 30px auto;
+}
+body main .features .feature-your-list .btn-find-fav:hover {
+  opacity: 0.5;
+  transition: 0.5s ease;
+}
+body main .features .feature-we-do {
+  background-color: var(--primary-color);
+  width: 100%;
+}
+body main .features .feature-we-do h2 {
+  color: white;
+  margin: 30px auto;
+}
+body main .features .feature-we-do ul {
+  list-style: none;
+  margin-bottom: 30px;
+}
+body main .features .feature-we-do ul li {
+  color: white;
+  text-align: center;
+}
+@media screen and (min-width: 1440px) {
+  body main {
+    padding: 50px 50px;
+  }
+  body main .container .about-title {
+    font-size: 2.5rem;
+  }
+  body main .container .btn-sign-up {
+    font-size: 1rem;
+  }
+  body main .container p {
+    font-size: 1.5rem;
+  }
+  body main .features .feature-sign-up h2 {
+    font-size: 2rem;
+  }
+  body main .features .feature-sign-up .btn-sign-up {
+    font-size: 1rem;
+  }
+  body main .features .feature-sign-in h2 {
+    font-size: 2rem;
+  }
+  body main .features .feature-sign-in .btn-sign-in {
+    font-size: 1rem;
+  }
+  body main .features .feature-your-list h2 {
+    font-size: 2rem;
+  }
+  body main .features .feature-your-list p {
+    font-size: 1.5rem;
+  }
+  body main .features .feature-we-do h2 {
+    font-size: 2rem;
+  }
+  body main .features .feature-we-do ul li {
+    font-size: 1.5rem;
+  }
+}
+
+footer {
+  background-color: var(--primary-color);
+}
+footer .footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+}
+footer .footer-nav .logo-div {
+  display: flex;
+  align-items: center;
+}
+footer .footer-nav .logo-div img {
+  max-width: 50px;
+  border-radius: 50px;
+}
+footer .footer-nav .logo-div .logo {
+  color: var(--logo-color);
+  font-size: 1.5rem;
+  margin-left: 5px;
+}
+footer .footer-nav .navbar-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  margin: 50px 0;
+  width: 100%;
+}
+footer .footer-nav .navbar-footer li {
+  list-style: none;
+  margin: 10px 0;
+}
+footer .footer-nav .navbar-footer li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+}
+footer .footer-nav .copyright {
+  color: white;
+  font-size: 0.7rem;
+}
+
+@media screen and (min-width: 768px) {
+  footer .footer-nav .navbar-footer {
+    flex-direction: row;
+    max-width: 1440px;
+  }
+  footer .footer-nav .navbar-footer li a {
+    font-size: 1.5rem;
+  }
+}
+body.light-mode {
+  background-color: white;
+  color: var(--primary-color);
+}
+
+/*# sourceMappingURL=style.css.map */

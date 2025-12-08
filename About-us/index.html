@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popcorn Space - About us</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- font awesome -->
+  <script
+    src="https://kit.fontawesome.com/1cca408388.js"
+    crossorigin="anonymous"
+  ></script>
+    
+  <!-- google font  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Momo+Trust+Sans:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- EmailJS is added below -->
+  <script type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+  </script>
+  <script type="text/javascript">
+      (function(){
+        emailjs.init({
+          publicKey: "bn-ahlbLG1ybVuqvD",  //Change this publickey to your own
+        });
+      })();
+  </script>
+</head>
+
+
+<body>
+  <header>
+    <div class="top-bar">
+        <div class="hamburger-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      <div class="logo-div-mobile">
+        <h1 class="logo">Popcorn Space</h1>
+      </div>
+
+      <div class="brightnessChange">
+        <button id="brightnessButton-mobile">
+          <p class="moon-icon"><i class="fa-regular fa-moon"></i></p>
+        </button>
+      </div>
+      <!-- This section will be hidden on mobile screen, show this when the screen size is desktop 1440px -->
+      <section class="desktop-screen-nav">
+        <div class="logo-div-desktop">
+          <img src="./popcorn-space-images/Pasted Graphic.png" alt="logo-img">
+        </div>
+        <ul class="navbar-desktop">
+          <li>
+            <a href="../index.html" onClick="window.location.reload();">Home</a>
+          </li>
+          <li><a href="">Movies</a></li>
+          <li><a href="">TV Shows</a></li>
+          <li><a href="../About-us/index.html">About us</a></li>
+          <li><a href="">Contact</a></li>
+        </ul>
+<!-- 
+        <form class="form-desktop" action="">
+          <button class="btn-search-desktop">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <input type="text" placeholder="Search your favorite" id="search-desktop">
+        </form> -->
+
+        <div class="brightnessChange-desktop">
+          <button id="brightnessButton-desktop">
+            <p class="moon-icon"><i class="fa-regular fa-moon"></i></p>
+          </button>
+        </div>
+      </section>
+
+    </div>
+    <!-- <form class="form-mobile"  action="">
+      <button class="btn-search-mobile">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <input type="text" placeholder="Search your favorite" id="search-mobile">
+    </form> -->
+
+    <div class="off-screen-menu">
+      <ul class="menu-list">
+        <li><a href="../index.html" onClick="window.location.reload();">Home</a></li>
+        <li><a href="">Movies</a></li>
+        <li><a href="">TV Shows</a></li>
+        <li><a href="../About-us/index.html">About us</a></li>
+        <li><a href="">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main area !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!-->
+   <main>
+    <div class="container">
+      <h1 class="about-title">About us</h1>
+      <button class="btn-sign-up">Try 3month for free!</button>
+      <p>Popcorn Space is a movie discovery platform made for fans who love exploring new films and TV shows.
+        <br>Our mission is simple: make it easy, fun, and fast to find your next favorite story.
+        <br>From trending movies to hidden gems, we bring entertainment right to your screen.</p>
+    </div>
+    <div class="features">
+      <div class="feature-sign-up">
+        <h2>Sign Up</h2>
+        <button class="btn-sign-up">Try 3month for free!</button>
+      </div>
+      <div class="feature-sign-in">
+        <h2>Sign In</h2>
+        <button class="btn-sign-in">Sign In</button>
+      </div>
+      <div class="feature-your-list">
+        <h2>Your List</h2>
+        <div class="your-list">
+          <P>Add your favorite movies and TV shows</P>
+          <button class="btn-find-fav">
+            <i class="fa-solid fa-plus"></i>
+            Add
+          </button>
+        </div>
+      </div>
+      <div class="feature-we-do">
+        <h2>What We Do</h2>
+        <ul>
+          <li>
+            <i class="fa-solid fa-check"></i>Trending movies
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i>TV show discovery
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i>Overview, ratings, cast information
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i>Search across multiple categories
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i>Create favorite lists
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i>Multi-language support
+          </li>
+        </ul>
+        <!--
+        ✓ Trending movies
+        ✓ TV show discovery
+        ✓ Overview, ratings, cast information
+        ✓ Search across multiple categories
+        -->
+      </div>
+    </div>
+   </main>
+
+  <footer>
+    <section class="footer-nav">
+        <div class="logo-div">
+          <img src="./popcorn-space-images/Pasted Graphic.png" alt="logo-img">
+          <h1 class="logo">Popcorn Space</h1>
+        </div>
+        <ul class="navbar-footer">
+          <li>
+            <a href="../index.html" onClick="window.location.reload();">Home</a>
+          </li>
+          <li><a href="">Movies</a></li>
+          <li><a href="">TV Shows</a></li>
+          <li><a href="../About-us/index.html">About us</a></li>
+          <li><a href="">Contact</a></li>
+        </ul>
+
+        <p class="copyright">Copyrights&copy; Suzuna Arakaki 2025</p>
+      </section>
+  </footer>
+  <script src="./js/script.js"></script>
+</body>
+</html>

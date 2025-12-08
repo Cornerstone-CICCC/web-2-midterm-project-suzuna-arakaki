@@ -59,10 +59,9 @@ body {
       }
 
       .logo-div-mobile {
-
         .logo {
           color: var(--logo-color);
-
+          font-size: 1.5rem;
         }
       }
 
@@ -75,14 +74,37 @@ body {
           background: transparent;
           border: 0;
 
-          .moon-icon {
-            background: transparent;
-            border: 0;
-            color: white;
-            font-size: 2rem;
-            opacity: 0.7;
-
+          .popcorn {
+            animation: popcorn 3s ease-in-out infinite alternate;
+            background: no-repeat center center / 60px auto;
+            display: inline-block;
+            transition: 1.5s ease-in-out;
+            width: 50px;
+            height: 50px;
           }
+
+          @keyframes popcorn {
+            0% {
+              transform: translate(0, 0) rotate(-30deg);
+            }
+
+            50% {
+              transform: translate(0, -7px) rotate(0deg);
+            }
+
+            100% {
+              transform: translate(0, 0) rotate(30deg);
+            }
+          }
+
+          // .moon-icon {
+          //   background: transparent;
+          //   border: 0;
+          //   color: white;
+          //   font-size: 2rem;
+          //   opacity: 0.7;
+
+          // }
         }
       }
 
@@ -90,9 +112,9 @@ body {
         display: none;
       }
 
-      // .form-desktop {
-      //   display: none;
-      // }
+      .form-desktop {
+        display: none;
+      }
     }
 
     // .form-mobile {
@@ -166,6 +188,7 @@ body {
     }
   }
 
+
   @media screen and (min-width: 1440px) {
     header {
       .top-bar {
@@ -199,12 +222,6 @@ body {
               max-width: 120px;
               border-radius: 50px;
             }
-
-            // .logo {
-            //   color: var(--logo-color);
-            //   font-size: 2rem;
-            //   margin-left: 5px;
-            // }
           }
 
           .navbar-desktop {
@@ -241,45 +258,69 @@ body {
           //   max-width: 300px;
           //   padding: 10px;
 
-          .btn-search-desktop {
-            background: transparent;
-            border: 0;
-            color: white;
-            opacity: 0.7;
-            font-size: 1.5rem;
-          }
+          //   .btn-search-desktop {
+          //     background: transparent;
+          //     border: 0;
+          //     color: white;
+          //     opacity: 0.7;
+          //     font-size: 1.5rem;
+          //   }
 
-          #search-desktop {
-            background: transparent;
-            border: 0;
-            outline: none;
-            color: white;
-            font-size: 1.5rem;
-          }
-        }
+          //   #search-desktop {
+          //     background: transparent;
+          //     border: 0;
+          //     outline: none;
+          //     color: white;
+          //     font-size: 1.5rem;
+          //   }
+          // }
 
-        .brightnessChange-desktop {
-          margin-left: 10px;
+          .brightnessChange-desktop {
+            margin-left: 10px;
 
-          #brightnessButton-desktop {
-            background: transparent;
-            border: 0;
-
-            .moon-icon {
+            #brightnessButton-desktop {
               background: transparent;
               border: 0;
-              color: white;
-              font-size: 2rem;
-              opacity: 0.7;
+
+              .popcorn {
+                animation: popcorn 3s ease-in-out infinite alternate;
+                background: no-repeat center center / 60px auto;
+                display: inline-block;
+                transition: 1.5s ease-in-out;
+                width: 50px;
+                height: 50px;
+              }
+
+              @keyframes popcorn {
+                0% {
+                  transform: translate(0, 0) rotate(-30deg);
+                }
+
+                50% {
+                  transform: translate(0, -7px) rotate(0deg);
+                }
+
+                100% {
+                  transform: translate(0, 0) rotate(30deg);
+                }
+              }
+
+              // .moon-icon {
+              //   background: transparent;
+              //   border: 0;
+              //   color: white;
+              //   font-size: 2rem;
+              //   opacity: 0.7;
+              // }
             }
           }
         }
       }
-    }
 
-    // .form-mobile {
-    //   display: none;
-    // }
+      .form-mobile {
+        display: none;
+      }
+    }
   }
 }
 

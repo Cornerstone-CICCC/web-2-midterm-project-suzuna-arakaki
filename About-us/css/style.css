@@ -54,6 +54,7 @@ body header .top-bar .hamburger-menu span:nth-child(3) {
 }
 body header .top-bar .logo-div-mobile .logo {
   color: var(--logo-color);
+  font-size: 1.5rem;
 }
 body header .top-bar .brightnessChange {
   position: absolute;
@@ -64,14 +65,29 @@ body header .top-bar .brightnessChange #brightnessButton-mobile {
   background: transparent;
   border: 0;
 }
-body header .top-bar .brightnessChange #brightnessButton-mobile .moon-icon {
-  background: transparent;
-  border: 0;
-  color: white;
-  font-size: 2rem;
-  opacity: 0.7;
+body header .top-bar .brightnessChange #brightnessButton-mobile .popcorn {
+  animation: popcorn 3s ease-in-out infinite alternate;
+  background: no-repeat center center/60px auto;
+  display: inline-block;
+  transition: 1.5s ease-in-out;
+  width: 50px;
+  height: 50px;
+}
+@keyframes popcorn {
+  0% {
+    transform: translate(0, 0) rotate(-30deg);
+  }
+  50% {
+    transform: translate(0, -7px) rotate(0deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(30deg);
+  }
 }
 body header .top-bar .desktop-screen-nav {
+  display: none;
+}
+body header .top-bar .form-desktop {
   display: none;
 }
 body header .off-screen-menu {
@@ -153,33 +169,34 @@ body header .off-screen-menu.active {
     color: var(--logo-color);
     transition: 0.5s ease;
   }
-  body header .top-bar .desktop-screen-nav .btn-search-desktop {
-    background: transparent;
-    border: 0;
-    color: white;
-    opacity: 0.7;
-    font-size: 1.5rem;
-  }
-  body header .top-bar .desktop-screen-nav #search-desktop {
-    background: transparent;
-    border: 0;
-    outline: none;
-    color: white;
-    font-size: 1.5rem;
-  }
-  body header .top-bar .brightnessChange-desktop {
+  body header .top-bar .desktop-screen-nav .brightnessChange-desktop {
     margin-left: 10px;
   }
-  body header .top-bar .brightnessChange-desktop #brightnessButton-desktop {
+  body header .top-bar .desktop-screen-nav .brightnessChange-desktop #brightnessButton-desktop {
     background: transparent;
     border: 0;
   }
-  body header .top-bar .brightnessChange-desktop #brightnessButton-desktop .moon-icon {
-    background: transparent;
-    border: 0;
-    color: white;
-    font-size: 2rem;
-    opacity: 0.7;
+  body header .top-bar .desktop-screen-nav .brightnessChange-desktop #brightnessButton-desktop .popcorn {
+    animation: popcorn 3s ease-in-out infinite alternate;
+    background: no-repeat center center/60px auto;
+    display: inline-block;
+    transition: 1.5s ease-in-out;
+    width: 50px;
+    height: 50px;
+  }
+  @keyframes popcorn {
+    0% {
+      transform: translate(0, 0) rotate(-30deg);
+    }
+    50% {
+      transform: translate(0, -7px) rotate(0deg);
+    }
+    100% {
+      transform: translate(0, 0) rotate(30deg);
+    }
+  }
+  body header .form-mobile {
+    display: none;
   }
 }
 

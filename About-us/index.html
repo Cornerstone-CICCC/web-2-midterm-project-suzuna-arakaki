@@ -17,18 +17,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Momo+Trust+Sans:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
-
-  <!-- EmailJS is added below -->
-  <script type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-  </script>
-  <script type="text/javascript">
-      (function(){
-        emailjs.init({
-          publicKey: "bn-ahlbLG1ybVuqvD",  //Change this publickey to your own
-        });
-      })();
-  </script>
 </head>
 
 
@@ -46,7 +34,8 @@
 
       <div class="brightnessChange">
         <button id="brightnessButton-mobile">
-          <p class="moon-icon"><i class="fa-regular fa-moon"></i></p>
+          <div class="popcorn"><img class="popcorn-img" src="./popcorn-space-images/popcorn.jpg" alt="popcorn-img" style="width: 50px; height: 50px; border-radius: 50%;"></div>
+          <!-- <p class="moon-icon"><i class="fa-regular fa-moon"></i></p> -->
         </button>
       </div>
       <!-- This section will be hidden on mobile screen, show this when the screen size is desktop 1440px -->
@@ -56,24 +45,23 @@
         </div>
         <ul class="navbar-desktop">
           <li>
-            <a href="../index.html" onClick="window.location.reload();">Home</a>
+            <a href="./index.html">Home</a>
           </li>
           <li><a href="">Movies</a></li>
           <li><a href="">TV Shows</a></li>
-          <li><a href="../About-us/index.html">About us</a></li>
+          <li><a href="./About-us/index.html">About us</a></li>
           <li><a href="">Contact</a></li>
         </ul>
-<!-- 
-        <form class="form-desktop" action="">
-          <button class="btn-search-desktop">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
+
+        <!-- <form class="form-desktop" action="">
+          <button class="btn-search-desktop"><i class="fa-solid fa-magnifying-glass"></i></button>
           <input type="text" placeholder="Search your favorite" id="search-desktop">
         </form> -->
 
         <div class="brightnessChange-desktop">
           <button id="brightnessButton-desktop">
-            <p class="moon-icon"><i class="fa-regular fa-moon"></i></p>
+            <div class="popcorn"><img class="popcorn-img" src="./popcorn-space-images/popcorn.jpg" alt="popcorn-img" style="width: 50px; height: 50px; border-radius: 50%;"></div>
+            <!-- <p class="moon-icon"><i class="fa-regular fa-moon"></i></p> -->
           </button>
         </div>
       </section>
@@ -88,10 +76,10 @@
 
     <div class="off-screen-menu">
       <ul class="menu-list">
-        <li><a href="../index.html" onClick="window.location.reload();">Home</a></li>
+        <li><a href="./index.html">Home</a></li>
         <li><a href="">Movies</a></li>
         <li><a href="">TV Shows</a></li>
-        <li><a href="../About-us/index.html">About us</a></li>
+        <li><a href="./About-us/index.html">About us</a></li>
         <li><a href="">Contact</a></li>
       </ul>
     </div>

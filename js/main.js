@@ -14,6 +14,12 @@ const btnSearchDesktop = document.querySelector('.btn-search-desktop');
 const searchDesktop = document.querySelector('#search-desktop');
 const btnSearchMobile = document.querySelector('.btn-search-mobile');
 const searchMobile = document.querySelector('#search-mobile');
+const main = document.querySelector('#main');
+
+//----------popcorn function
+const popcorn = document.querySelector('.popcorn');
+const popcorns = document.querySelector('.popcorns');
+const logo = document.querySelector('.logo');
 
 
 
@@ -89,7 +95,8 @@ function createOverview() {
 
 
 // 4. Search bar function
-btnSearchDesktop.addEventListener('click', async function () {
+btnSearchDesktop.addEventListener('click', async function (e) {
+  e.preventDefault();
   const inputValue = searchDesktop.value.toLowerCase().trim();
   console.log(inputValue);
 
@@ -104,7 +111,8 @@ btnSearchDesktop.addEventListener('click', async function () {
   }
 })
 
-btnSearchMobile.addEventListener('click', async function () {
+btnSearchMobile.addEventListener('click', async function (e) {
+  e.preventDefault();
   const inputValue = searchMobile.value.toLowerCase().trim();
   console.log(inputValue);
 
@@ -119,7 +127,6 @@ btnSearchMobile.addEventListener('click', async function () {
   }
 })
 
-
 //5. top-bar functions
 hamburgerMenu.addEventListener('click', () => {
   hamburgerMenu.classList.toggle('active');
@@ -128,8 +135,41 @@ hamburgerMenu.addEventListener('click', () => {
 
 brightnessButtonMobile.addEventListener('click', () => {
   body.classList.toggle('light-mode');
+
+  const popcornsEl = document.createElement('div');
+  popcornsEl.classList.add('popcorns');
+  popcornsEl.innerHTML = `
+    <img class="popcorn-img" src="./popcorn-space-images/popcorn.jpg" alt="popcorn-img" style="width: 50px; height: 50px; border-radius: 50%;">
+  `
+  main.appendChild(popcornsEl)
 })
 
 brightnessButtonDesktop.addEventListener('click', () => {
   body.classList.toggle('light-mode');
+
+  const popcornsEl = document.createElement('div');
+  popcornsEl.classList.add('popcorns');
+  popcornsEl.innerHTML = `
+    <img class="popcorn-img" src="./popcorn-space-images/popcorn.jpg" alt="popcorn-img" style="width: 50px; height: 50px; border-radius: 50%;">
+  `
+  main.appendChild(popcornsEl)
 })
+
+
+
+
+
+//----------pop the popcorn function
+
+// popcorn.addEventListener('click', () => {
+//   body.style.backgroundImage = "url('./popcorn-space-images/popcorn.jpg')";
+
+// const popcornEl = document.createElement('div');
+// popcornEl.classList.add('.popcorn');
+// popcornEl.innerHTML = `
+// <img src="./popcorn-space-images/popcorn.jpg" alt="popcorn-img" style="width: 50px; height: 50px; border-radius: 50%;">
+// `
+// popcornEl.style.animationName = "popcorn";
+// popcornEl.style.transform = "translateY(100, -100)";
+//   console.log("Hellllo!!1")
+// })
